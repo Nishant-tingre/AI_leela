@@ -149,10 +149,100 @@ if __name__ == "__main__":
 #
 # Exercise 1: Add retry logic - if request fails, try again up to 3 times
 #             Hint: Use a for loop and time.sleep() between retries
+
+import requests
+import time
+
+def request_with_retry(url, retries=3):
+
+    for attempt in range(1, retries + 1):
+
+        try:
+            print(f"Attempt {attempt}...")
+
+            response = requests.get(url, timeout=5)
+            response.raise_for_status()
+
+            return response.json()
+
+        except requests.exceptions.RequestException as e:
+
+            print(f"Failed: {e}")
+
+            if attempt < retries:
+                print("Retrying in 2 seconds...\n")
+                time.sleep(2)
+
+    print("All retries failed!")
+    return None
+
+
+# Example
+data = request_with_retry(
+    "https://jsonplaceholder.typicode.com/posts/1"
+)
+
+if data:
+    print(data["title"])
+
 #
 # Exercise 2: Create a function that validates crypto response
 #             Check that 'quotes' and 'USD' keys exist before accessing
 #
+data['quotes']['USD']['price']
+
+def validate_crypto_response(data):
+
+    if "quotes" not in data:
+        return False, "Missing 'quotes' key"
+
+    if "USD" not in data["quotes"]:
+        return False, "Missing 'USD' key"
+
+    if "price" not in data["quotes"]["USD"]:
+        return False, "Missing 'price' key"
+
+    return True, "Valid response"
+
+
 # Exercise 3: Add logging to track all API requests
 #             import logging
 #             logging.basicConfig(level=logging.INFO)
+
+import logging
+import requests
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
+
+def logged_request(url):
+
+    logging.info(f"Sending request to {url}")
+
+    try:
+
+        response = requests.get(url, timeout=5)
+
+        logging.info(
+            f"Status Code: {response.status_code}"
+        )
+
+        response.raise_for_status()
+
+        return response.json()
+
+    except requests.exceptions.RequestException as e:
+
+        logging.error(f"Request Failed: {e}")
+
+        return None
+
+
+data = logged_request(
+    "https://jsonplaceholder.typicode.com/posts/1"
+)
+
+if data:
+    print(data["title"])

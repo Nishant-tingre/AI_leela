@@ -81,11 +81,44 @@ for code, meaning in status_codes.items():
 # Exercise 1: Fetch user with ID 5 and print their phone number
 #             URL: https://jsonplaceholder.typicode.com/users/5
 #
+import requests
+
+url = "https://jsonplaceholder.typicode.com/users/5"
+
+response = requests.get(url)
+
+if response.status_code == 200:
+    user = response.json()
+    print("Phone Number:", user["phone"])
+else:
+    print("Failed to fetch user data")
 # Exercise 2: Check if a resource exists before printing data
 #             if response.status_code == 200:
 #                 print(data)
 #             else:
 #                 print("Resource not found!")
-#
+import requests
+
+url = "https://jsonplaceholder.typicode.com/users/5"
+response = requests.get(url)
+
+if response.status_code == 200:
+    data = response.json()
+    print(data)
+else:
+    print("Resource not found!")
+
 # Exercise 3: Count how many comments are on post ID 1
 #             URL: https://jsonplaceholder.typicode.com/posts/1/comments
+
+import requests
+
+url = "https://jsonplaceholder.typicode.com/posts/1/comments"
+
+response = requests.get(url)
+
+if response.status_code == 200:
+    comments = response.json()
+    print("Number of comments:", len(comments))
+else:
+    print("Failed to fetch comments")

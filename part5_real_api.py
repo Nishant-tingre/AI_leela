@@ -234,21 +234,170 @@ if __name__ == "__main__":
 #
 # Exercise 1: Add more cities to the CITIES dictionary
 #             Find coordinates at: https://www.latlong.net/
-#
+CITIES.update({
+    "pune": (18.5204, 73.8567),
+    "nagpur": (21.1458, 79.0882),
+    "jaipur": (26.9124, 75.7873),
+    "ahmedabad": (23.0225, 72.5714),
+    "surat": (21.1702, 72.8311),
+    "goa": (15.2993, 74.1240),
+    "paris": (48.8566, 2.3522),
+    "dubai": (25.2048, 55.2708)
+})
+
+print(CITIES)
 # Exercise 2: Create a function that compares prices of multiple cryptos
 #             Display them in a formatted table
+
+def compare_cryptos():
+
+    coins = input(
+        "Enter crypto names separated by commas: "
+    ).split(",")
+
+    print("\n{:<15} {:<15} {:<15}".format(
+        "Coin",
+        "Price ($)",
+        "24h Change"
+    ))
+
+    print("-" * 45)
+
+    for coin in coins:
+
+        coin = coin.strip().lower()
+
+        data = get_crypto_price(coin)
+
+        if data:
+
+            usd = data["quotes"]["USD"]
+
+            print(
+                "{:<15} {:<15,.2f} {:<15.2f}%".format(
+                    data["name"],
+                    usd["price"],
+                    usd["percent_change_24h"]
+                )
+            )
+
+compare_cryptos()
+
 #
 # Exercise 3: Add POST request example
 #             Use: https://jsonplaceholder.typicode.com/posts
 #             Send: requests.post(url, json={"title": "My Post", "body": "Content"})
-#
+import requests
+
+def create_post():
+
+    url = "https://jsonplaceholder.typicode.com/posts"
+
+    payload = {
+        "title": "My First API Post",
+        "body": "Learning Python APIs",
+        "userId": 1
+    }
+
+    response = requests.post(
+        url,
+        json=payload
+    )
+
+    if response.status_code == 201:
+
+        print("Post Created Successfully!\n")
+        print(response.json())
+
+    else:
+        print("Failed!")
+
+create_post()
+
 # Exercise 4: Save results to a JSON file
 #             import json
 #             with open("results.json", "w") as f:
 #                 json.dump(data, f, indent=2)
+
+import json
+
+def save_crypto_data():
+
+    data = get_crypto_price("bitcoin")
+
+    if data:
+
+        with open(
+            "bitcoin_data.json",
+            "w"
+        ) as f:
+
+            json.dump(
+                data,
+                f,
+                indent=2
+            )
+
+        print(
+            "Data saved to bitcoin_data.json"
+        )
+
+save_crypto_data()
 #
 # Exercise 5: Add API key support for OpenWeatherMap
 #             Sign up at: https://openweathermap.org/api
 #             Use environment variables:
 #             import os
 #             api_key = os.environ.get("OPENWEATHER_API_KEY")
+import os
+import requests
+
+def weather_with_api_key(city):
+
+    api_key = os.environ.get(
+        "OPENWEATHER_API_KEY"
+    )
+
+    if not api_key:
+
+        print(
+            "API Key not found!"
+        )
+        return
+
+    url = (
+        "https://api.openweathermap.org/data/2.5/weather"
+    )
+
+    params = {
+        "q": city,
+        "appid": api_key,
+        "units": "metric"
+    }
+
+    response = requests.get(
+        url,
+        params=params
+    )
+
+    if response.status_code == 200:
+
+        data = response.json()
+
+        print(
+            f"Temperature: "
+            f"{data['main']['temp']}°C"
+        )
+
+        print(
+            f"Humidity: "
+            f"{data['main']['humidity']}%"
+        )
+
+    else:
+
+        print("City not found!")
+
+weather_with_api_key("Pune")
+
+

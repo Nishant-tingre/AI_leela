@@ -114,9 +114,87 @@ if __name__ == "__main__":
 #             Use Open-Meteo API (no key required):
 #             https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.23&current_weather=true
 #             Challenge: Let user input city name (you'll need to find lat/long)
-#
+import requests
+
+def get_weather():
+    cities = {
+        "delhi": (28.61, 77.23),
+        "mumbai": (19.07, 72.87),
+        "pune": (18.52, 73.85),
+        "bangalore": (12.97, 77.59)
+    }
+
+    city = input("Enter city name: ").lower().strip()
+
+    if city not in cities:
+        print("City not found!")
+        return
+
+    lat, lon = cities[city]
+
+    url = (
+        f"https://api.open-meteo.com/v1/forecast"
+        f"?latitude={lat}&longitude={lon}&current_weather=true"
+    )
+
+    response = requests.get(url)
+
+    if response.status_code == 200:
+        data = response.json()
+        weather = data["current_weather"]
+
+        print(f"\nWeather in {city.title()}")
+        print(f"Temperature: {weather['temperature']}°C")
+        print(f"Wind Speed: {weather['windspeed']} km/h")
+    else:
+        print("Unable to fetch weather data")
+
+get_weather()
+
 # Exercise 2: Add a function to search todos by completion status
 #             URL: https://jsonplaceholder.typicode.com/todos
 #             Params: completed=true or completed=false
-#
+import requests
+
+def search_todos():
+    status = input(
+        "Show completed todos? (true/false): "
+    ).lower().strip()
+
+    url = "https://jsonplaceholder.typicode.com/todos"
+
+    params = {
+        "completed": status
+    }
+
+    response = requests.get(url, params=params)
+
+    if response.status_code == 200:
+        todos = response.json()
+
+        print(f"\nFound {len(todos)} todos:\n")
+
+        for todo in todos[:10]:
+            print(todo["title"])
+    else:
+        print("Failed to fetch todos")
+
+search_todos()
+
+
 # Exercise 3: Add input validation (check if user_id is a number)
+def get_user_info():
+
+    user_id = input("Enter user ID (1-10): ")
+
+    if not user_id.isdigit():
+        print("Please enter a valid number!")
+        return
+
+    user_id = int(user_id)
+
+    if user_id < 1 or user_id > 10:
+        print("User ID must be between 1 and 10!")
+        return
+
+    print(f"Valid User ID: {user_id}")

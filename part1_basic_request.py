@@ -1,79 +1,102 @@
 """
 Part 1: Basic GET Request
-=========================
+========================
 Difficulty: Beginner
 
 Learn: How to make a simple GET request and view the response.
-
 We'll use JSONPlaceholder - a free fake API for testing.
 """
 
 import requests
 
-# Step 1: Define the API URL
+
+# Example 1: Fetch a Single Post
+
+
+print("=== Example 1: Fetch Post #1 ===\n")
+
 url = "https://jsonplaceholder.typicode.com/posts/1"
 
-# Step 2: Make a GET request
 response = requests.get(url)
 
-# Step 3: Print the response
-print("=== Basic API Request ===\n")
 print(f"URL: {url}")
 print(f"Status Code: {response.status_code}")
-print(f"\nResponse Data:")
+print(f"Response Object: {response}")
+
+print("\nPost Data:")
 print(response.json())
-print("\n" + "-" * 20)
 
-# Exercise 1
-# change the url and fetch post number 5 
-import requests
+print("\n" + "=" * 50 + "\n")
+
+
+
+# Exercise 1: Fetch Post #5
+
+
+print("=== Exercise 1: Fetch Post #5 ===\n")
+
 url = "https://jsonplaceholder.typicode.com/posts/5"
+
 response = requests.get(url)
-print(f"Response of url: {response}")
+
+print(f"URL: {url}")
 print(f"Status Code: {response.status_code}")
-print(f"\n Response Done")
-for key , value in response.json().items():
-    print(f"{key} : {value}")
 
-print("-" * 20 )
-# Excercise 2 
-import requests
+print("\nPost Details:")
 
-# step 1 : Define the API
+for key, value in response.json().items():
+    print(f"{key}: {value}")
+
+print("\n" + "=" * 50 + "\n")
+
+
+
+# Exercise 2: Fetch All Users
+# 
+
+print("=== Exercise 2: Fetch All Users ===\n")
+
 url = "https://jsonplaceholder.typicode.com/users"
-print(f"Url:{url}")
-#
+
 response = requests.get(url)
 
+if response.status_code == 200:
 
-# step 3 : Make a Get Requests 
-print(f"Response of url : {response}")
+    users = response.json()
 
-print("=== ALL URL ===\n")
+    for user in users:
+        print(f"User ID : {user['id']}")
+        print(f"Name : {user['name']}")
+        print(f"Username : {user['username']}")
+        print(f"Email : {user['email']}")
+        print("-" * 30)
+
+else:
+    print(f"Error: {response.status_code}")
+
+print("\n" + "=" * 50 + "\n")
+
+
+
+# Exercise 3: Fetch a Non-Existing Post
+# ==========================================================
+
+print("=== Exercise 3: Fetch Post #999 ===\n")
+
+url = "https://jsonplaceholder.typicode.com/posts/999"
+
+response = requests.get(url)
+
+print(f"URL: {url}")
 print(f"Status Code: {response.status_code}")
+print(f"Response Object: {response}")
 
-# convert to jason foramt 
-users = response.json()
-print(f"Json format of response: {users}")
+data = response.json()
 
-# print Each User details 
-for user in users:
-    print(f"User ID: {user['id']}")
-    print(f"Name: {user['name']}")
-    print(f"Username : {user['username']}")
-    print(f"Email: {user['email']}")
-    print("-" * 20)
+print("\nResponse Data:")
+print(data)
 
+if not data:
+    print("\nPost does not exist.")
 
-
-# --- EXERCISES ---
-# Try these on your own:
-#
-# Exercise 1: Change the URL to fetch post number 5
-#             Hint: Change /posts/1 to /posts/5
-#
-# Exercise 2: Fetch a list of all users
-#             URL: https://jsonplaceholder.typicode.com/users
-#
-# Exercise 3: What happens if you fetch a post that doesn't exist?
-#             Try: https://jsonplaceholder.typicode.com/posts/999
+print("\n" + "=" * 50)
